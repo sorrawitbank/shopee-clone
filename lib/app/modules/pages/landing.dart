@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shopee_mock/app/data/category.dart' as category_data;
+import 'package:shopee_mock/app/data/tag.dart' as tag_data;
 import 'package:shopee_mock/app/modules/widgets/category_card.dart';
+import 'package:shopee_mock/app/modules/widgets/tag_card.dart';
 
 class Landing extends StatelessWidget {
   const Landing({super.key});
@@ -8,7 +10,7 @@ class Landing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -101,55 +103,80 @@ class Landing extends StatelessWidget {
               const SizedBox(height: 12),
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 12),
-                height: 70,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: const Color(0xFFFF6A00),
-                ),
-                alignment: Alignment.center,
-                child: const Text(
-                  'Promotion Banner',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+                child: GridView.builder(
+                  itemCount: tag_data.tags.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: tag_data.tags.length,
+                    childAspectRatio: 0.78,
+                    crossAxisSpacing: 18,
                   ),
+                  itemBuilder: (context, index) {
+                    return TagCard(tag: tag_data.tags[index]);
+                  },
                 ),
               ),
               const SizedBox(height: 12),
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 12),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                padding: EdgeInsets.symmetric(vertical: 16),
+                decoration: BoxDecoration(color: Color(0xFFEEEEEE)),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'หมวดหมู่',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 12),
+                      height: 70,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: const Color(0xFFFF6A00),
+                      ),
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'Promotion Banner',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    GridView.builder(
-                      itemCount: category_data.categories.length,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 10,
-                            childAspectRatio: 0.78,
-                            crossAxisSpacing: 8,
-                            mainAxisSpacing: 8,
+                    const SizedBox(height: 12),
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'หมวดหมู่',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black87,
+                            ),
                           ),
-                      itemBuilder: (context, index) {
-                        return CategoryCard(
-                          category: category_data.categories[index],
-                        );
-                      },
+                          const SizedBox(height: 10),
+                          GridView.builder(
+                            itemCount: category_data.categories.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount:
+                                      category_data.categories.length,
+                                  childAspectRatio: 0.78,
+                                  crossAxisSpacing: 0,
+                                ),
+                            itemBuilder: (context, index) {
+                              return CategoryCard(
+                                category: category_data.categories[index],
+                              );
+                            },
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
