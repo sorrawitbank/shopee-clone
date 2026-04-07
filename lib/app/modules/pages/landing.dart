@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:shopee_mock/app/data/category.dart' as category_data;
 import 'package:shopee_mock/app/data/tag.dart' as tag_data;
 import 'package:shopee_mock/app/modules/layouts/header.dart';
@@ -11,6 +12,12 @@ class Landing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final carouselImages = <String>[
+      'lib/assets/picture1.png',
+      'lib/assets/picture2.png',
+      'lib/assets/picture3.png',
+    ];
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -36,48 +43,70 @@ class Landing extends StatelessWidget {
                     Expanded(
                       flex: 2,
                       child: Container(
-                        height: 130,
+                        height: 200,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
                           color: Colors.white,
                         ),
                         clipBehavior: Clip.antiAlias,
-                        child: Image.asset(
-                          'lib/assets/placeholder_square.jpg',
-                          fit: BoxFit.cover,
+                        child: CarouselSlider(
+                          options: CarouselOptions(
+                            height: 200,
+                            viewportFraction: 1,
+                            autoPlay: true,
+                            autoPlayInterval: const Duration(seconds: 3),
+                          ),
+                          items: carouselImages
+                              .map(
+                                (imagePath) => Image.asset(
+                                  imagePath,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
+                                ),
+                              )
+                              .toList(),
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Column(
-                        children: [
-                          Container(
-                            height: 61,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.white,
+                      child: SizedBox(
+                        height: 200,
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  color: Colors.white,
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                child: SizedBox.expand(
+                                  child: Image.asset(
+                                    'lib/assets/placeholder_square.jpg',
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
                             ),
-                            clipBehavior: Clip.antiAlias,
-                            child: Image.asset(
-                              'lib/assets/placeholder_square.jpg',
-                              fit: BoxFit.cover,
+                            const SizedBox(height: 8),
+                            Expanded(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  color: Colors.white,
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                child: SizedBox.expand(
+                                  child: Image.asset(
+                                    'lib/assets/placeholder_square.jpg',
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-                          Container(
-                            height: 61,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.white,
-                            ),
-                            clipBehavior: Clip.antiAlias,
-                            child: Image.asset(
-                              'lib/assets/placeholder_square.jpg',
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ],
