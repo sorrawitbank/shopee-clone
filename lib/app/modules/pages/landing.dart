@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shopee_mock/app/data/category.dart' as category_data;
 import 'package:shopee_mock/app/data/tag.dart' as tag_data;
+import 'package:shopee_mock/app/modules/layouts/nav_bar.dart';
 import 'package:shopee_mock/app/modules/widgets/category_card.dart';
 import 'package:shopee_mock/app/modules/widgets/tag_card.dart';
 
@@ -18,29 +19,34 @@ class Landing extends StatelessWidget {
               Container(
                 color: const Color(0xFFEE4D2D),
                 padding: const EdgeInsets.all(12),
-                child: Row(
+                child: Column(
                   children: [
-                    const Icon(Icons.shopping_bag, color: Colors.white),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Container(
-                        height: 38,
-                        decoration: BoxDecoration(
+                    const NavBar(),
+                    Row(
+                      children: [
+                        const Icon(Icons.shopping_bag, color: Colors.white),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Container(
+                            height: 38,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            alignment: Alignment.centerLeft,
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: const Text(
+                              'Search products',
+                              style: TextStyle(color: Colors.black54),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(
+                          Icons.shopping_cart_outlined,
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(4),
                         ),
-                        alignment: Alignment.centerLeft,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: const Text(
-                          'Search products',
-                          style: TextStyle(color: Colors.black54),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    const Icon(
-                      Icons.shopping_cart_outlined,
-                      color: Colors.white,
+                      ],
                     ),
                   ],
                 ),
